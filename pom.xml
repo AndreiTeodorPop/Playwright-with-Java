@@ -42,9 +42,18 @@
             <version>1.18.30</version>
             <scope>provided</scope>
         </dependency>
+        <!-- Allure TestNG adapter -->
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-testng</artifactId>
+            <version>2.25.0</version>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- (optional) Allure Commons for attachments -->
+        <dependency>
+            <groupId>io.qameta.allure</groupId>
+            <artifactId>allure-java-commons</artifactId>
             <version>2.25.0</version>
             <scope>test</scope>
         </dependency>
@@ -73,10 +82,16 @@
                                 <!--suppress UnresolvedMavenProperty -->
                                 <suiteXmlFile>${suiteXmlFile}.xml</suiteXmlFile>
                             </suiteXmlFiles>
+                            <useModulePath>false</useModulePath>
+                            <includes>
+                                <include>**/*Test.java</include>
+                            </includes>
+                            <!-- Allure will output to ./allure-results by default -->
                             <systemPropertyVariables>
-                                <allure.results.directory>allure-results</allure.results.directory>
                                 <browser>Chrome</browser>
                                 <buildDirectory>${project.build.directory}</buildDirectory>
+                                <junit.jupiter.extensions.autodetection.enabled>true</junit.jupiter.extensions.autodetection.enabled>
+                                <allure.results.directory>allure-results</allure.results.directory>
                             </systemPropertyVariables>
                         </configuration>
                     </plugin>

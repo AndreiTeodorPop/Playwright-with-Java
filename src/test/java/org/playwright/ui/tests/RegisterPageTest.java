@@ -10,6 +10,7 @@ import org.testng.annotations.Test;
  * @created : 12/19/2023, Tuesday
  **/
 public class RegisterPageTest extends Hooks {
+
     @Test
     public void registerDemo() {
         HomePage homepage = new HomePage(page);
