@@ -39,7 +39,7 @@ jobs:
         run: mvn clean install -DsuiteXmlFile=suites/${{github.event.inputs.suite}} -PCustomSuite
 
       - name: archive artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: TestNG Report
           path: emailable-report.html
